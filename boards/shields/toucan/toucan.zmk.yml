@@ -9,5 +9,6 @@ features:
   - display
   - studio
 siblings:
+  - toucan_dongle
   - toucan_left
   - toucan_right

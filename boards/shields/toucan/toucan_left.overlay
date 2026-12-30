@@ -43,10 +43,6 @@ nice_view_spi: &spi0 {
     ;
 };
 
-&trackpad_listener {
-    status = "okay";
-};
-
-&zip_zoom_mapper {
-    status = "okay";
-};
+// The left half is a peripheral with no trackpad; the dongle handles trackpad input
+/delete-node/ &trackpad_listener;
+/delete-node/ &trackpad_split;

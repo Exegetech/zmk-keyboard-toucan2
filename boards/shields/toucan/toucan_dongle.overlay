@@ -1,0 +1,26 @@
+#include "toucan.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    // The dongle has no switches of its own; keys come from the halves over BLE
+    mock_kscan: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
+
+/delete-node/ &kscan0;
+
+// The dongle is the central, so it processes the trackpad events sent by the right half
+&trackpad_listener {
+    status = "okay";
+};
+
+&zip_zoom_mapper {
+    status = "okay";
+};
